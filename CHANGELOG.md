@@ -4,13 +4,11 @@ Last updated: 20261221
 
 ---
 
-## Unreleased
+## Released in 20261221
 
 ### Changed: workflows
 - Tests run on every push to dev, and no longer again on main, which only ever gets what dev has.
 - `.github/workflows/wiki.yml` copies the README, the changelog and `docs/` to the wiki.
-
-## Released in 20261221
 
 ### Added
 - `App`, `debuglog` and `helpdocs`, from Pressroom and Cutaway, where they were the same file.
