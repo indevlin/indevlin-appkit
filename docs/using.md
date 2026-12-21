@@ -8,8 +8,8 @@ It is a submodule:
 git submodule add -b main https://github.com/indevlin/indevlin-appkit.git vendor/indevlin-appkit
 ```
 
-`grel` moves it to its newest release when the application is released, and `gsubs` keeps a
-checkout in line with what the application records. The application's `pyproject.toml` finds it:
+Move it to a newer release with `git submodule update --remote vendor/indevlin-appkit`, and
+commit the new pointer. The application's `pyproject.toml` finds it:
 
 ```toml
 [tool.setuptools.packages.find]
@@ -55,15 +55,14 @@ a welcome page and, once `open_host(host)` is called, a sidebar of the panels `g
 ```python
 from indevlin.appkit import programs
 
-found = programs.find('pressroom', settings_dir)   # '' when it isn't anywhere
-programs.run(found, ['-s', str(site), 'build'], say=print)
+found = programs.find('converter', settings_dir)   # '' when it isn't anywhere
+programs.run(found, ['--input', str(source)], say=print)
 ```
 
-In the window, `gui.programs.ask(parent, 'pressroom', 'Pressroom', settings_dir)` asks where it
-is when it can't be found, and remembers the answer. The arguments each application takes are
-in indevlin-conduits, beside its formats.
+In the window, `gui.programs.ask(parent, 'converter', 'Converter', settings_dir)` asks where it
+is when it can't be found, and remembers the answer.
 
 ## Changing it
 
-Every application gets a change at its next release, so a change that would need an
+An application gets a change when it moves its submodule, so a change that would need an
 application changed too says so in the changelog, under the release it ships in.

@@ -1,8 +1,8 @@
 # indevlin-appkit
 
-The parts every Indevlin application shares: the window and its look, the Help window and
-`help` command, and the debug log. Pressroom, Cutaway, Proprietor and Indevlin Game Studio
-are built on it.
+The parts a Python desktop application needs around its own work: the window and its look,
+the Help window and `help` command, the debug log, the terminal interface's parts, and running
+other programs.
 
 | Module | What it is | Needs |
 |---|---|---|
@@ -22,8 +22,8 @@ are built on it.
 
 ## Using it
 
-An application carries it as a submodule in `vendor/indevlin-appkit`, and `grel` moves it to
-the newest release. [docs/using.md](docs/using.md) has the details.
+An application carries it as a submodule in `vendor/indevlin-appkit`, or installs it.
+[docs/using.md](docs/using.md) has the details.
 
 ## Building and testing
 

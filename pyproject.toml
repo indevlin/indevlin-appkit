@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "indevlin-appkit"
 dynamic = ["version"]
-description = "The window, look, help and debug log shared by the Indevlin applications"
+description = "The window, look, help, debug log and terminal parts of a Python desktop application"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
