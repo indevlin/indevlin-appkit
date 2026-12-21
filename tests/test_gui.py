@@ -120,15 +120,28 @@ def test_rendered_help_has_heading_ids(qapp):
     assert 'id="getting-started"' in out and '<table>' in out
 
 
-def test_another_program_is_found_and_remembered(tmp_path):
+def stand_in(folder, name, body):
+    """A program that runs body in Python: a .cmd on Windows, a shell script elsewhere."""
     import stat
+    import sys
 
+    folder.mkdir(parents=True, exist_ok=True)
+    script = folder / f'{name}.py'
+    script.write_text(body)
+    if sys.platform == 'win32':
+        tool = folder / f'{name}.cmd'
+        tool.write_text(f'@"{sys.executable}" "{script}" %*\n')
+    else:
+        tool = folder / name
+        tool.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{script}" "$@"\n')
+        tool.chmod(tool.stat().st_mode | stat.S_IEXEC)
+    return tool
+
+
+def test_another_program_is_found_and_remembered(tmp_path):
     from indevlin.appkit import programs
 
-    tool = tmp_path / 'bin' / 'thing'
-    tool.parent.mkdir()
-    tool.write_text('#!/bin/sh\necho one; echo two "$@"\n')
-    tool.chmod(tool.stat().st_mode | stat.S_IEXEC)
+    tool = stand_in(tmp_path / 'bin', 'thing', "import sys\nprint('one')\nprint('two', *sys.argv[1:])\n")
     assert programs.find('no-such-thing-here', tmp_path) == ''
     programs.remember(tmp_path, 'thing', str(tool))
     assert programs.find('thing', tmp_path) == str(tool)
