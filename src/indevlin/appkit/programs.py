@@ -18,7 +18,7 @@ FILE = 'programs.json'
 
 def _usable(path: str) -> bool:
     p = Path(path)
-    return p.is_file() and os.access(p, os.X_OK) or p.suffix == '.app' and p.is_dir()
+    return p.is_file() and os.access(p, os.X_OK)
 
 
 def installed(name: str) -> list[Path]:
@@ -28,8 +28,6 @@ def installed(name: str) -> list[Path]:
     if sys.platform == 'win32':
         local = Path(os.environ.get('LOCALAPPDATA', home / 'AppData' / 'Local'))
         return [local / 'Programs' / title / f'{name}.exe', local / 'Programs' / title / f'{title}.exe']
-    if sys.platform == 'darwin':
-        return [d / f'{title}.app' / 'Contents' / 'MacOS' / title for d in (home / 'Applications', Path('/Applications'))]
     return [home / '.local' / 'bin' / name]
 
 
