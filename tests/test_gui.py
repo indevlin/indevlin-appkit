@@ -118,3 +118,29 @@ def test_rendered_help_has_heading_ids(qapp):
 
     out = render('# Getting started\n\n| a | b |\n|---|---|\n| 1 | 2 |\n')
     assert 'id="getting-started"' in out and '<table>' in out
+
+
+def test_another_program_is_found_and_remembered(tmp_path):
+    import stat
+
+    from indevlin.appkit import programs
+
+    tool = tmp_path / 'bin' / 'thing'
+    tool.parent.mkdir()
+    tool.write_text('#!/bin/sh\necho one; echo two "$@"\n')
+    tool.chmod(tool.stat().st_mode | stat.S_IEXEC)
+    assert programs.find('no-such-thing-here', tmp_path) == ''
+    programs.remember(tmp_path, 'thing', str(tool))
+    assert programs.find('thing', tmp_path) == str(tool)
+    lines = []
+    assert programs.run(str(tool), ['x'], lines.append) == 0
+    assert lines == ['one', 'two x']
+    programs.remember(tmp_path, 'thing', '')
+    assert programs.remembered(tmp_path, 'thing') == ''
+
+
+def test_a_list_editor_makes_a_unique_file(tmp_path):
+    from indevlin.appkit.gui.records import unique
+
+    (tmp_path / 'a.md').write_text('')
+    assert unique(tmp_path, 'b').name == 'b.md' and unique(tmp_path, 'a').name == 'a-2.md'

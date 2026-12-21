@@ -50,6 +50,19 @@ A palette names the keys in `style.KEYS`; one it leaves out comes from the built
 `App`, and `job(title, fn)`, which runs `fn(say, ask)` with its lines in a window. `Shell` adds
 a welcome page and, once `open_host(host)` is called, a sidebar of the panels `groups(host)` gives.
 
+## Handing work to another program
+
+```python
+from indevlin.appkit import programs
+
+found = programs.find('pressroom', settings_dir)   # '' when it isn't anywhere
+programs.run(found, ['-s', str(site), 'build'], say=print)
+```
+
+In the window, `gui.programs.ask(parent, 'pressroom', 'Pressroom', settings_dir)` asks where it
+is when it can't be found, and remembers the answer. The arguments each application takes are
+in indevlin-conduits, beside its formats.
+
 ## Changing it
 
 Every application gets a change at its next release, so a change that would need an
