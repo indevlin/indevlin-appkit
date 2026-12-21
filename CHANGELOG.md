@@ -4,7 +4,7 @@ Last updated: 20261221
 
 ---
 
-## Unreleased
+## Released in 20261221
 
 ### Added
 - `App`, `debuglog` and `helpdocs`, from Pressroom and Cutaway, where they were the same file.
