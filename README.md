@@ -34,6 +34,13 @@ python3 -m pip install -e '.[gui,terminal,dev]'
 python3 -m pytest
 ```
 
+## The wiki
+
+`.github/workflows/wiki.yml` copies this README, the changelog and `docs/` to the
+[wiki](https://github.com/indevlin/indevlin-appkit/wiki) when they change on `main`. Edit them here, not
+there. GitHub makes a wiki's repository when its first page is saved, so that has to be done by
+hand once: **Wiki > Create the first page**.
+
 ## License
 
 [MIT](LICENSE), the icons in `src/indevlin/appkit/gui/icons` included.
