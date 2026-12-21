@@ -1,0 +1,35 @@
+# indevlin-appkit
+
+The parts every Indevlin application shares: the window and its look, the Help window and
+`help` command, and the debug log. Pressroom, Cutaway, Proprietor and Indevlin Game Studio
+are built on it.
+
+| Module | What it is | Needs |
+|---|---|---|
+| `indevlin.appkit` | `App`: an application's name, version and settings prefix | Python |
+| `indevlin.appkit.debuglog` | `--debug`: a log of everything, credentials taken out | Python |
+| `indevlin.appkit.helpdocs` | `docs/` as a book: pages in order, search, the `help` command | Python; Rich or glow to show pages |
+| `indevlin.appkit.gui.style` | light and dark palettes, the stylesheet, icons, `start` | PySide6 |
+| `indevlin.appkit.gui.widgets` | buttons, fields, dialogs, chips, the job log | PySide6 |
+| `indevlin.appkit.gui.window` | `Window`: menus, View > Colours, Help, About, jobs | PySide6, markdown-it-py |
+| `indevlin.appkit.gui.shell` | `Shell`: a welcome page, then a sidebar of grouped panels | PySide6 |
+| `indevlin.appkit.gui.tree` | the file tree beside a page | PySide6 |
+| `indevlin.appkit.gui.threads` | work off the window's thread | PySide6 |
+
+## Using it
+
+An application carries it as a submodule in `vendor/indevlin-appkit`, and `grel` moves it to
+the newest release. [docs/using.md](docs/using.md) has the details.
+
+## Building and testing
+
+```sh
+git clone https://github.com/indevlin/indevlin-appkit.git
+cd indevlin-appkit
+python3 -m pip install -e '.[gui,terminal,dev]'
+python3 -m pytest
+```
+
+## License
+
+[MIT](LICENSE).
